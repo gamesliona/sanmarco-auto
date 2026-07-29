@@ -20,6 +20,7 @@ const dualPhotoInput = document.querySelector("#dualPhotoInput");
 const downloadButton = document.querySelector("#downloadButton");
 const shareButton = document.querySelector("#shareButton");
 const resetButton = document.querySelector("#resetButton");
+const newsModeButton = document.querySelector("#newsModeButton");
 
 const state = {
   image: null,
@@ -40,6 +41,7 @@ const state = {
   markdown: markdownInput.checked,
   manualLines: manualLinesInput.checked,
   dualPhoto: dualPhotoInput.checked,
+  newsMode: false,
   activeImage: activeImageInput.value,
   textSizeRanges: [],
   lineHeightRanges: [],
@@ -50,8 +52,10 @@ const state = {
 
 const W = canvas.width;
 const H = canvas.height;
-const photoArea = { x: 0, y: 0, w: W, h: 930 };
-const captionArea = { x: 70, y: 1200, w: 940, h: 80 };
+const coverPhotoArea = { x: 0, y: 0, w: W, h: 930 };
+const coverCaptionArea = { x: 70, y: 1200, w: 940, h: 80 };
+const newsPhotoArea = { x: 0, y: 0, w: W, h: 1280 };
+const newsCaptionArea = { x: 70, y: 760, w: 940, h: 430 };
 const captionFont = '"Barlow Condensed", Arial, Helvetica, sans-serif';
 const captionWhite = "#ffffff";
 const logoGreen = "#f5d548";
@@ -65,7 +69,7 @@ function draw() {
 
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, W, H);
-  if (backgroundImage.complete && backgroundImage.naturalWidth) {
+  if (!state.newsMode && backgroundImage.complete && backgroundImage.naturalWidth) {
     ctx.drawImage(backgroundImage, 0, 0, W, H);
   } else {
     drawSanMarcoFooter();
@@ -76,6 +80,8 @@ function draw() {
 
 function drawPhotoLayer() {
   if (!state.image) return;
+
+  const photoArea = state.newsMode ? newsPhotoArea : coverPhotoArea;
 
   ctx.save();
   ctx.beginPath();
@@ -123,7 +129,8 @@ function drawPhotoLayer() {
   }
 
   ctx.filter = "none";
-  const fade = ctx.createLinearGradient(0, photoArea.h * 0.72, 0, photoArea.h);
+  const fadeStart = state.newsMode ? 0.5 : 0.72;
+  const fade = ctx.createLinearGradient(0, photoArea.h * fadeStart, 0, photoArea.h);
   fade.addColorStop(0, "rgba(0, 0, 0, 0)");
   fade.addColorStop(1, "rgba(0, 0, 0, 1)");
   ctx.fillStyle = fade;
@@ -136,6 +143,7 @@ function drawCaption() {
   if (!text.trim()) return;
 
   const fontSize = state.textSize;
+  const captionArea = state.newsMode ? newsCaptionArea : coverCaptionArea;
   const lines = wrapRichText(text, captionArea.w, fontSize);
   const lineMetrics = captionLineMetrics(lines);
   const totalHeight = lineMetrics.totalHeight;
@@ -553,6 +561,13 @@ function resetAdjustments() {
   updateFromControls();
 }
 
+function toggleNewsMode() {
+  state.newsMode = !state.newsMode;
+  newsModeButton.setAttribute("aria-pressed", String(state.newsMode));
+  newsModeButton.classList.toggle("active", state.newsMode);
+  draw();
+}
+
 function resetSingleControl(controlId) {
   const control = document.querySelector(`#${controlId}`);
   if (!control) return;
@@ -726,6 +741,7 @@ activeImageInput.addEventListener("change", handleActiveImageChange);
 downloadButton.addEventListener("click", saveImage);
 shareButton.addEventListener("click", shareImage);
 resetButton.addEventListener("click", resetAdjustments);
+newsModeButton.addEventListener("click", toggleNewsMode);
 document.querySelectorAll("[data-reset]").forEach((button) => {
   button.addEventListener("click", () => resetSingleControl(button.dataset.reset));
 });

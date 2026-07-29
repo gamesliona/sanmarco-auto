@@ -133,6 +133,18 @@ canvas {
   color: #151100;
 }
 
+.tool-button.mode-button {
+  grid-column: 1 / -1;
+}
+
+.tool-button.mode-button.active,
+.tool-button.mode-button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--panel-strong);
+  box-shadow: inset 0 0 0 1px var(--green);
+  color: var(--green);
+}
+
 .tool-button:disabled {
   cursor: not-allowed;
   opacity: 0.48;

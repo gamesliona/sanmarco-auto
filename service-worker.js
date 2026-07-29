@@ -1,4 +1,4 @@
-const CACHE_NAME = "san-marco-generator-v35";
+const CACHE_NAME = "san-marco-generator-v36";
 const ASSETS = [
   "./",
   "./index.html",
