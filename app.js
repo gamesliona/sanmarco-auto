@@ -14,7 +14,6 @@ const activeImageInput = document.querySelector("#activeImageInput");
 const blendLocationInput = document.querySelector("#blendLocationInput");
 const blendStrengthInput = document.querySelector("#blendStrengthInput");
 const monoInput = document.querySelector("#monoInput");
-const markdownInput = document.querySelector("#markdownInput");
 const manualLinesInput = document.querySelector("#manualLinesInput");
 const dualPhotoInput = document.querySelector("#dualPhotoInput");
 const downloadButton = document.querySelector("#downloadButton");
@@ -38,7 +37,6 @@ const state = {
   blendLocation: Number(blendLocationInput.value),
   blendStrength: Number(blendStrengthInput.value),
   mono: monoInput.checked,
-  markdown: markdownInput.checked,
   manualLines: manualLinesInput.checked,
   dualPhoto: dualPhotoInput.checked,
   newsMode: false,
@@ -271,8 +269,6 @@ function wrapParagraph(paragraph, maxWidth) {
 }
 
 function parseMarkdownSegments(text, sourceStart = 0) {
-  if (!state.markdown) return [{ text, highlight: false, sourceStart, sourceEnd: sourceStart + text.length }];
-
   const segments = [];
   const emphasisPattern = /(\*\*|__|\*|_)([^*_]+?)\1/g;
   let cursor = 0;
@@ -532,7 +528,6 @@ function updateFromControls() {
   state.blendLocation = Number(blendLocationInput.value);
   state.blendStrength = Number(blendStrengthInput.value);
   state.mono = monoInput.checked;
-  state.markdown = markdownInput.checked;
   state.manualLines = manualLinesInput.checked;
   state.dualPhoto = dualPhotoInput.checked;
   if (!state.dualPhoto && state.activeImage === "image2") {
@@ -734,7 +729,6 @@ offsetYInput.addEventListener("input", updateFromControls);
 blendLocationInput.addEventListener("input", updateFromControls);
 blendStrengthInput.addEventListener("input", updateFromControls);
 monoInput.addEventListener("change", updateFromControls);
-markdownInput.addEventListener("change", updateFromControls);
 manualLinesInput.addEventListener("change", updateFromControls);
 dualPhotoInput.addEventListener("change", updateFromControls);
 activeImageInput.addEventListener("change", handleActiveImageChange);
