@@ -56,7 +56,8 @@ Open that URL on your phone and use Add to Home Screen.
 - Tap Reset or the small `0` buttons to return positioning values to neutral.
 - Tap Save to download the PNG.
 - Tap Share on phones that support the Web Share API.
+- Wrap caption text in single asterisks (for example, `*pizza news*`) to render it in San Marco yellow.
 
-Caption text renders in uppercase and white by default, while Markdown-emphasized text uses the highlight yellow `#ffd101`. The image fades into the black caption area, matching the social post layout.
+Caption text renders in uppercase and white by default, while text between asterisks automatically uses the highlight yellow `#ffd101`. The image fades into the black caption area, matching the social post layout.
 
 For home-screen install as a real PWA, GitHub Pages gives you the HTTPS URL Safari and Chrome need.
